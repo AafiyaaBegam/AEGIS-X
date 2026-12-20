@@ -1,0 +1,24 @@
+modules:
+  jira:issuePanel:
+    - key: aegis-x-risk-panel
+      resource: aegis-x-risk-panel
+      resolver:
+        function: aegis-x-resolver
+      render: native
+      title: AEGIS-X Risk Guard
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: aegis-x-resolver
+      handler: index.handler
+resources:
+  - key: aegis-x-risk-panel
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: '<register-this-app-with-forge-cli>'
